@@ -52,6 +52,7 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
   const [usageMenuOpen, setUsageMenuOpen] = useState(false)
   const usageMenuFocusHandoff = useStatusBarMenuFocusHandoff()
   const statusBarVisible = useAppStore((s) => s.statusBarVisible)
+  const statusBarProviderOrder = useAppStore((s) => s.statusBarProviderOrder)
   const statusBarItems = useAppStore((s) => s.statusBarItems)
   const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
   // Why: reuse the floating-button's unread dot so activity shows for either trigger location (see FloatingTerminalToggleButton).
@@ -170,7 +171,6 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
   const showGitBlame = statusBarItems.includes('git-blame')
   const showFloatingTerminalToggle =
     floatingTerminalEnabled && floatingTerminalTriggerLocation === 'status-bar'
-  // Respect per-item visibility and match the Usage popover's order so non-readings clip first.
   const rosterProviders = sortUsageRosterProviders(
     [
       showClaude ? visibleClaude : null,
@@ -186,7 +186,8 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
       showZcode ? visibleZcode : null,
       showMuse ? visibleMuse : null,
       showDeepSeek ? visibleDeepSeek : null
-    ].filter((p): p is ProviderRateLimits => p !== null)
+    ].filter((p): p is ProviderRateLimits => p !== null),
+    statusBarProviderOrder
   )
   const hasVisibleUsageMeters = rosterProviders.length > 0
   const anyVisible = hasVisibleUsageMeters || showResourceUsage
@@ -285,6 +286,7 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
     recordFeatureInteraction,
     remoteOwner,
     rosterProviders,
+    hasCustomProviderOrder: (statusBarProviderOrder?.length ?? 0) > 0,
     setMenuOpen,
     setMenuPoint,
     setStatusBarUsageMode,

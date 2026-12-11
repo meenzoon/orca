@@ -19,6 +19,7 @@ import type {
 } from '../../../../../shared/remote-runtime/pairing/pairing-local-ui-fields'
 import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
 import { normalizeStatusBarUsageMode } from '../../../../../shared/status-bar/status-bar-usage-mode'
+import { normalizeStatusBarProviderOrder } from '../../../../../shared/status-bar/status-bar-provider-order'
 import { normalizeStatusBarUsageFormat } from '../../../../../shared/status-bar/status-bar-usage-format'
 import { normalizeUsagePercentageDisplay } from '../../../../../shared/agent-usage/display/usage-percentage-display'
 import { mergeWorkspaceCleanupUIState } from '../../../../../shared/workspace-cleanup/workspace-cleanup-ui-state'
@@ -54,6 +55,9 @@ export function mergeWebUIState(
     usagePercentageDisplay: normalizeUsagePercentageDisplay(
       safeUpdates.usagePercentageDisplay ?? base.usagePercentageDisplay
     ),
+    statusBarProviderOrder: normalizeStatusBarProviderOrder(
+      safeUpdates.statusBarProviderOrder ?? base.statusBarProviderOrder
+    ),
     statusBarUsageMode: normalizeStatusBarUsageMode(
       safeUpdates.statusBarUsageMode ?? base.statusBarUsageMode
     ),
@@ -77,6 +81,7 @@ export function mergeHostWebUIState(
     uiZoomLevel: local.uiZoomLevel,
     activityBarPosition: local.activityBarPosition,
     activityBarOrder: local.activityBarOrder,
+    statusBarProviderOrder: local.statusBarProviderOrder,
     activityBarBotOrder: local.activityBarBotOrder,
     activityBarHidden: local.activityBarHidden,
     showAgentModels: local.showAgentModels === true,

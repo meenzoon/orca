@@ -55,6 +55,7 @@ export function StatusBarUsageArea({
     handleUsageDetails,
     handleUsageMenuOpenChange,
     hasVisibleUsageMeters,
+    hasCustomProviderOrder,
     isEmptyUsageState,
     isProviderRefreshing,
     isRefreshing,
@@ -72,7 +73,7 @@ export function StatusBarUsageArea({
     USAGE_ROW_LEVELS[level]?.tightestOnly ? 'compact' : statusBarUsageMode
   const chipFacts: UsageChipFacts[] = rosterProviders.map((p) => ({
     provider: p.provider,
-    urgent: isUsageUrgent(p),
+    urgent: !hasCustomProviderOrder && isUsageUrgent(p),
     percentage: [
       usageChipShowsPercentage(p, levelMode(0), t),
       usageChipShowsPercentage(p, levelMode(1), t),

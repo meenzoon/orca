@@ -18,28 +18,28 @@ import {
   DropdownMenuTrigger
 } from '../../ui/dropdown-menu'
 
-export type SavedAccountReorder<T> = {
-  label: (account: T) => string
-  move: (ids: string[]) => void
+export type SettingsRowReorder<T extends { id: string }> = {
+  label: (item: T) => string
+  move: (ids: T['id'][]) => void
   saving?: boolean
 }
 
-export function SortableAccountRows<T extends { id: string }>({
-  accounts,
-  renderAccount,
+export function SortableSettingsRows<T extends { id: string }>({
+  items,
+  renderItem,
   reorder,
   t
 }: {
-  accounts: readonly T[]
-  renderAccount: (account: T, orderHandle?: React.ReactNode) => React.ReactNode
-  reorder: SavedAccountReorder<T>
+  items: readonly T[]
+  renderItem: (item: T, orderHandle?: React.ReactNode) => React.ReactNode
+  reorder: SettingsRowReorder<T>
   t: Translate
 }): React.JSX.Element {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
-  const [ids, setIds] = useState(() => accounts.map(({ id }) => id))
+  const [ids, setIds] = useState<T['id'][]>(() => items.map(({ id }) => id))
   // dnd-kit rebuilds each row’s sortable metadata when the items array changes identity.
-  if (ids.length !== accounts.length || accounts.some(({ id }, index) => id !== ids[index])) {
-    setIds(accounts.map(({ id }) => id))
+  if (ids.length !== items.length || items.some(({ id }, index) => id !== ids[index])) {
+    setIds(items.map(({ id }) => id))
   }
   const move = (from: number, to: number): void => {
     if (!reorder.saving && from >= 0 && to >= 0 && from !== to && to < ids.length) {
@@ -57,15 +57,15 @@ export function SortableAccountRows<T extends { id: string }>({
       }}
     >
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-        {accounts.map((account, index) => (
-          <SortableAccountRow
-            key={account.id}
-            id={account.id}
-            label={reorder.label(account)}
+        {items.map((item, index) => (
+          <SortableSettingsRow
+            key={item.id}
+            id={item.id}
+            label={reorder.label(item)}
             saving={reorder.saving ?? false}
             moveUp={index > 0 ? () => move(index, index - 1) : undefined}
             moveDown={index < ids.length - 1 ? () => move(index, index + 1) : undefined}
-            render={(handle) => renderAccount(account, handle)}
+            render={(handle) => renderItem(item, handle)}
             t={t}
           />
         ))}
@@ -74,7 +74,7 @@ export function SortableAccountRows<T extends { id: string }>({
   )
 }
 
-function SortableAccountRow({
+function SortableSettingsRow({
   id,
   label,
   saving,
@@ -98,7 +98,7 @@ function SortableAccountRow({
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
-      className={cn('group/account-row', isDragging && 'relative z-10 opacity-80')}
+      className={cn('group/item-row', isDragging && 'relative z-10 opacity-80')}
     >
       {render(
         <span
@@ -106,7 +106,7 @@ function SortableAccountRow({
             'absolute left-0 top-1/2 z-10 flex -translate-y-1/2 text-muted-foreground',
             !isDragging &&
               !menuOpen &&
-              'opacity-60 group-hover/account-row:opacity-100 group-has-[:focus-visible]/account-row:opacity-100'
+              'opacity-60 group-hover/item-row:opacity-100 group-has-[:focus-visible]/item-row:opacity-100'
           )}
         >
           <DropdownMenu open={menuOpen} onOpenChange={(open) => setMenuOpen(open && !saving)}>

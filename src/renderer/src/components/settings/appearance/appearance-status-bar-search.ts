@@ -12,6 +12,18 @@ import { getMuseStatusBarToggleSearchEntry } from './appearance-status-bar-muse-
 import { getDeepSeekStatusBarToggleSearchEntry } from './appearance-status-bar-deepseek-toggle-search'
 import { getGitBlameStatusBarToggleSearchEntry } from './appearance-status-bar-git-blame-toggle-search'
 
+export const getStatusBarProviderOrderEntry = createLocalizedCatalog(() => ({
+  title: translate('settings.appearance.statusBar.providerOrder.title', 'Usage provider order'),
+  description: translate(
+    'settings.appearance.statusBar.providerOrder.description',
+    'Drag providers to set a fixed order. By default, the highest usage appears first.'
+  ),
+  keywords: translateSearchKeyword(
+    'auto.components.settings.appearance.search.896eb53fd4',
+    'status bar'
+  )
+}))
+
 export const getStatusBarToggles = createLocalizedCatalog(
   (): readonly {
     id: StatusBarItem

@@ -5,7 +5,10 @@ import type { Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
-import { SortableAccountRows, type SavedAccountReorder } from './sortable-account-rows'
+import {
+  SortableSettingsRows,
+  type SettingsRowReorder
+} from '../form-controls/SortableSettingsRows'
 
 export function AccountRowActionButton({
   icon,
@@ -75,7 +78,7 @@ export function SavedAccountList<T extends { id: string }>({
   searchPlaceholder?: string
   searchAriaLabel?: string
   className?: string
-  reorder?: SavedAccountReorder<T>
+  reorder?: SettingsRowReorder<T>
 }): React.JSX.Element | null {
   if (accounts.length === 0) {
     return emptyState ? <>{emptyState}</> : null
@@ -164,7 +167,7 @@ function SavedAccountListBody<T extends { id: string }>({
   searchPlaceholder?: string
   searchAriaLabel?: string
   className?: string
-  reorder?: SavedAccountReorder<T>
+  reorder?: SettingsRowReorder<T>
 }): React.JSX.Element {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
@@ -259,9 +262,9 @@ function SavedAccountListBody<T extends { id: string }>({
       ) : (
         <AccountListScroller>
           {canReorder ? (
-            <SortableAccountRows
-              accounts={filteredAccounts}
-              renderAccount={renderAccount}
+            <SortableSettingsRows
+              items={filteredAccounts}
+              renderItem={renderAccount}
               reorder={reorder}
               t={t}
             />

@@ -1050,6 +1050,11 @@
         "german": "Deutsch"
       },
       "statusBar": {
+        "providerOrder": {
+          "title": "Usage provider order",
+          "description": "Drag providers to set a fixed order. By default, the highest usage appears first.",
+          "restore": "Restore default order"
+        },
         "claudeToggleDescription": "Show Claude token and cost usage for the active workspace.",
         "codexToggleDescription": "Show Codex token and cost usage for the active workspace.",
         "geminiToggleDescription": "Show Gemini token and cost usage for the active workspace.",

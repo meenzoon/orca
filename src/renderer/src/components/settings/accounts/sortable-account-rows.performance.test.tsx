@@ -4,7 +4,7 @@ import type { SortableContext } from '@dnd-kit/sortable'
 import { cleanup, render } from '@testing-library/react'
 import { useEffect, type ComponentProps } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { SortableAccountRows } from './sortable-account-rows'
+import { SortableSettingsRows } from '../form-controls/SortableSettingsRows'
 
 type SortableProps = ComponentProps<typeof SortableContext>
 const publishedOrders = vi.hoisted((): SortableProps['items'][] => [])
@@ -34,9 +34,9 @@ afterEach(() => {
 
 function rows(ids: readonly string[], usage = 0): React.JSX.Element {
   return (
-    <SortableAccountRows
-      accounts={ids.map((id) => ({ id, usage }))}
-      renderAccount={(account) => <output>{account.usage}</output>}
+    <SortableSettingsRows
+      items={ids.map((id) => ({ id, usage }))}
+      renderItem={(account) => <output>{account.usage}</output>}
       reorder={{ label: (account) => account.id, move: () => {} }}
       t={(_key, fallback) => fallback}
     />

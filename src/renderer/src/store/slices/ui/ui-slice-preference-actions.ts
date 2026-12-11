@@ -1,3 +1,4 @@
+import { normalizeStatusBarProviderOrder } from '../../../../../shared/status-bar/status-bar-provider-order'
 import {
   DEFAULT_STATUS_BAR_USAGE_FORMAT,
   normalizeStatusBarUsageFormat
@@ -262,6 +263,12 @@ export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Par
       set({ syncTaskStatusFromWorkspaceBoard: enabled })
     },
 
+    statusBarProviderOrder: [],
+    setStatusBarProviderOrder: (order) => {
+      const statusBarProviderOrder = normalizeStatusBarProviderOrder(order)
+      set({ statusBarProviderOrder })
+      window.api.ui.set({ statusBarProviderOrder }).catch(console.error)
+    },
     statusBarItems: [...DEFAULT_STATUS_BAR_ITEMS],
     toggleStatusBarItem: (item) => {
       const current = get().statusBarItems || DEFAULT_STATUS_BAR_ITEMS

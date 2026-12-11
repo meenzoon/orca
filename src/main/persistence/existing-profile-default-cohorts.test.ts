@@ -54,6 +54,21 @@ describe('existing-profile default cohorts', () => {
     workspaceSession: {}
   })
 
+  it('retains the usage provider order across visibility changes and restarts until reset', async () => {
+    const store = createStore()
+    store.updateUI({ statusBarProviderOrder: ['gemini', 'claude', 'codex', 'claude'] })
+    store.updateUI({ statusBarItems: ['claude', 'codex'] })
+    await store.flushAsync()
+    await closeTestStores()
+
+    const reopened = createStore()
+    expect(reopened.getUI().statusBarProviderOrder).toEqual(['gemini', 'claude', 'codex'])
+    reopened.updateUI({ statusBarProviderOrder: [] })
+    await reopened.flushAsync()
+    await closeTestStores()
+    expect(createStore().getUI().statusBarProviderOrder).toEqual([])
+  })
+
   it('starts App rail and Activity Center on and the sidebar Mobile item off for a new profile, and keeps turning them off across restart', async () => {
     const store = createStore()
     expect(store.getSettings()).toMatchObject({

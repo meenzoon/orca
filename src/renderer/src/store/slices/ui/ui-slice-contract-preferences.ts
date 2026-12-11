@@ -1,4 +1,5 @@
 import type { RetainedUpdateTarget } from './retained-update-target'
+import type { StatusBarUsageProvider } from '../../../../../shared/status-bar/status-bar-provider-order'
 import type { StatusBarUsageFormat } from '../../../../../shared/status-bar/status-bar-usage-format'
 import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
 import type { BrowserDevToolsDockLayout } from '../../../../../shared/browser/devtools/browser-devtools-dock'
@@ -149,6 +150,8 @@ export type UISlicePreferences = {
   /** Transient: the in-window Agent Dashboard companion drawer is open. Not persisted. */
   agentDashboardDrawerOpen: boolean
   setAgentDashboardDrawerOpen: (open: boolean) => void
+  statusBarProviderOrder: StatusBarUsageProvider[]
+  setStatusBarProviderOrder: (order: StatusBarUsageProvider[]) => void
   statusBarItems: StatusBarItem[]
   toggleStatusBarItem: (item: StatusBarItem) => void
   statusBarVisible: boolean

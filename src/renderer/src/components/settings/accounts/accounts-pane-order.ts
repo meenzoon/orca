@@ -14,7 +14,7 @@ import { toRuntimeExecutionHostId } from '../../../../../shared/execution-host/e
 import { readHostOwnedSetting } from '../../../../../shared/settings/host-owned-settings'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useServerSettingValue, type HostSettingsReply } from '../host-scope/use-host-setting'
-import type { SavedAccountReorder } from './sortable-account-rows'
+import type { SettingsRowReorder } from '../form-controls/SortableSettingsRows'
 
 export type AccountsPaneOrder = {
   value: ProviderAccountOrder
@@ -94,7 +94,7 @@ export function orderedAccountList<
   roster: readonly T[],
   visible: readonly T[],
   disabled: boolean
-): { accounts: readonly T[]; reorder?: SavedAccountReorder<T> } {
+): { accounts: readonly T[]; reorder?: SettingsRowReorder<T> } {
   if (!ordering) {
     return { accounts: visible }
   }

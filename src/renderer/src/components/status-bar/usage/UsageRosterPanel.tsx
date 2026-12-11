@@ -20,7 +20,7 @@ import { createPoolGroupLabelIndex } from '../../../../../shared/agent-usage/dis
 import { formatPlanLabel } from './usage-roster-formatting'
 import { getUsageRosterRowState, type UsageRosterRowState } from './usage-roster-row-state'
 import type { StatusBarUsageMode } from '../../../../../shared/status-bar/status-bar-usage-mode'
-import { shortUsageLabel, sortUsageRosterProviders, usedSections } from './usage-headline-sections'
+import { shortUsageLabel, usedSections } from './usage-headline-sections'
 import { soonestResetLabel } from './usage-reset-caption'
 import { formatScopedUsageTitle } from './usage-percentage-label'
 import { UsageDisplayToggle } from './usage-meter'
@@ -234,8 +234,6 @@ export function UsageRosterPanel({
       )
     )
   )
-  // Why primary-only: a spent Fable/MCP window must not push a healthy provider to the top.
-  const sorted = sortUsageRosterProviders(providers)
 
   const refreshContext = React.useMemo(
     () =>
@@ -304,7 +302,7 @@ export function UsageRosterPanel({
         />
       </div>
       <div className="border-t border-border/70" />
-      {sorted.map((p) => {
+      {providers.map((p) => {
         const hasAnyWindow = hasUsageData(p)
         const state = getUsageRosterRowState(p, hasAnyWindow, t)
         const showSignInAction =

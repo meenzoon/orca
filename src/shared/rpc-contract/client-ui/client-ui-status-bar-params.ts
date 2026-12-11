@@ -1,26 +1,9 @@
 import * as z from 'zod'
+import { STATUS_BAR_USAGE_PROVIDERS } from '../../status-bar/status-bar-provider-order'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
 export const StatusBarItem = lazyZodSchema(() =>
-  z.enum([
-    'claude',
-    'codex',
-    'gemini',
-    'antigravity',
-    'opencode-go',
-    'kimi',
-    'minimax',
-    'grok',
-    'cursor',
-    'copilot',
-    'zcode',
-    'muse',
-    'deepseek',
-    'ssh',
-    'resource-usage',
-    'ports',
-    'git-blame'
-  ])
+  z.enum([...STATUS_BAR_USAGE_PROVIDERS, 'ssh', 'resource-usage', 'ports', 'git-blame'])
 )
 
 const StatusBarUsageFormat = lazyZodSchema(() =>
@@ -64,6 +47,9 @@ export const ClientUiStatusBarFields = {
   _deepseekStatusBarDefaultAdded: OptionalBoolean,
   _gitBlameStatusBarDefaultAdded: OptionalBoolean,
   statusBarVisible: OptionalBoolean,
+  statusBarProviderOrder: lazyZodSchema(() =>
+    z.array(z.enum(STATUS_BAR_USAGE_PROVIDERS)).optional()
+  ),
   usagePercentageDisplay: lazyZodSchema(() => z.enum(['used', 'remaining']).optional()),
   statusBarUsageMode: lazyZodSchema(() => z.enum(['verbose', 'compact']).optional()),
   statusBarUsageFormat: lazyZodSchema(() => StatusBarUsageFormat.optional())

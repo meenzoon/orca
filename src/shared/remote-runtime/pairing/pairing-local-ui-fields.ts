@@ -16,6 +16,7 @@ export const PAIRING_LOCAL_UI_FIELDS = [
   // Activity bar placement is a per-viewport layout choice like sidebarOpen; older hosts reject the new key.
   'activityBarPosition',
   'activityBarOrder',
+  'statusBarProviderOrder',
   'activityBarBotOrder',
   'activityBarHidden',
   // Sidebar model badges are a client display choice; older hosts reject the new key.

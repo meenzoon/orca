@@ -68,10 +68,18 @@ function providerRosterSortRank(p: ProviderRateLimits): number {
   return p.usageMetadata?.ownerNotSetUp ? -3 : -2
 }
 
-/** Shared worst-first order for both the bottom bar and the Usage popover; non-readings trail at the end. */
+/** Both surfaces use the saved order, or highest primary usage first by default. */
 export function sortUsageRosterProviders(
-  providers: readonly ProviderRateLimits[]
+  providers: readonly ProviderRateLimits[],
+  order: readonly ProviderRateLimits['provider'][] = []
 ): ProviderRateLimits[] {
+  if (order.length > 0) {
+    const positions = new Map(order.map((id, index) => [id, index]))
+    return [...providers].sort(
+      (a, b) =>
+        (positions.get(a.provider) ?? order.length) - (positions.get(b.provider) ?? order.length)
+    )
+  }
   const ranks = new Map(providers.map((provider) => [provider, providerRosterSortRank(provider)]))
   return [...providers].sort((a, b) => (ranks.get(b) ?? -3) - (ranks.get(a) ?? -3))
 }
